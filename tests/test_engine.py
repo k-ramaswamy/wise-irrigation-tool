@@ -100,6 +100,36 @@ def test_gross_net_warning_threshold():
     assert w and "by +25%" in w
 
 
+def test_rainfed_water_cap_applies_the_supply_cut():
+    # v6.1: cap = planned water x (1 - reduction) on a rainfed field (Results_calc!W)
+    res = calculate_wise(case(current_system="No Irrigation System", rainfed_yield=150, gross_irrigation_in=12,
+                              net_crop_water_in=10, water_scenario="Mild reduction (10%)"), DATA)
+    assert math.isclose(rows(res)["Drip"]["water_cap"], 12 * 0.9)
+    assert res["recommended_system"] == "Drip"          # only Drip (10 / 0.95 = 10.5 in) fits under 10.8 in
+
+
+def test_irrigated_follows_current_system():
+    assert resolve_inputs(case(irrigated=None), DATA)["auto"]["irrigated"] == "Yes"
+    res = resolve_inputs(case(current_system="No Irrigation System", irrigated="Yes"), DATA)
+    assert res["auto"]["irrigated"] == "No"
+    assert "Irrigated?" not in [m["label"] for m in res["missing"]]
+
+
+def test_current_drip_status_says_nothing_is_eligible():
+    res = calculate_wise(case(current_system="Drip"), DATA)
+    assert res["status"].startswith("No eligible upgrade")
+
+
+def test_all_practice_yield_fallback():
+    # A state x crop with no irrigated yield but an all-practice one (v6.1, INPUTS!AE90)
+    key = next(k for k in DATA["yield_state_all"] if k not in DATA["yield_state"])
+    st, crop = key.split("|")
+    county = next(c for c in DATA["state_counties"][st] if f"{st}|{c}|{crop}" not in DATA["yield_county"])
+    res = resolve_inputs(case(state=st, county=county, crop=crop), DATA)
+    assert res["auto"]["yield_source"] == "State all-practice"
+    assert res["messages"]["yield"].startswith(f"No irrigated yield data for {crop} in {st}")
+
+
 def test_string_inputs_from_form_are_coerced():
     as_strings = {k: (str(v) if isinstance(v, (int, float)) else v) for k, v in BASE.items()}
     a, b = calculate_wise(as_strings, DATA), calculate_wise(BASE, DATA)
