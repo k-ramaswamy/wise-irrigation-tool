@@ -1,8 +1,8 @@
 {
  "source": {
-  "workbook": "System_upgrade_v6.xlsm",
-  "sha256": "008eb0e5df871f4a78ca1b64d62b0b9e2ec794778bea58b17a3f3e5e37a57c51",
-  "generated_at": "2026-11-11T06:17:30Z",
+  "workbook": "System_upgrade_v6_1_2.xlsm",
+  "sha256": "f6f67fe131245530dedae12d0cb2730a1b73ed991db08e9632c2b4a41ccf77cb",
+  "generated_at": "2026-12-07T22:53:09Z",
   "generator": "scripts/generate_data.py",
   "elec_price_label": "March 2026 commercial electricity rate (cents/kWh)"
  },
@@ -25915,7 +25915,7 @@
    "latest_year": 2007,
    "status": "County old"
   },
-  "Arizona|Lapaz|Sorghum": {
+  "Arizona|La Paz|Sorghum": {
    "yield": 55.76666666666667,
    "unit": "bu/ac",
    "years": "2007, 2005, 1987",
@@ -25950,7 +25950,7 @@
    "latest_year": 2007,
    "status": "County old"
   },
-  "Arizona|Lapaz|Cotton": {
+  "Arizona|La Paz|Cotton": {
    "yield": 1036.6666666666667,
    "unit": "lb/ac",
    "years": "1999, 1997, 1996",
@@ -26020,7 +26020,7 @@
    "latest_year": 1986,
    "status": "County old"
   },
-  "Arizona|Lapaz|Barley": {
+  "Arizona|La Paz|Barley": {
    "yield": 110,
    "unit": "bu/ac",
    "years": 1986,
@@ -26174,7 +26174,7 @@
    "latest_year": 2016,
    "status": "County old"
   },
-  "Arkansas|Saint Francis|Soybeans": {
+  "Arkansas|St. Francis|Soybeans": {
    "yield": 42.13333333333333,
    "unit": "bu/ac",
    "years": "2016, 2010, 2009",
@@ -26307,7 +26307,7 @@
    "latest_year": 2007,
    "status": "County old"
   },
-  "Arkansas|Saint Francis|Cotton": {
+  "Arkansas|St. Francis|Cotton": {
    "yield": 1074,
    "unit": "lb/ac",
    "years": "2006, 2004, 2002",
@@ -31305,7 +31305,7 @@
    "latest_year": 1999,
    "status": "County old"
   },
-  "Louisiana|Saint Landry|Cotton": {
+  "Louisiana|St. Landry|Cotton": {
    "yield": 709.6666666666666,
    "unit": "lb/ac",
    "years": "1999, 1998, 1996",
@@ -31466,7 +31466,7 @@
    "latest_year": 1994,
    "status": "County old"
   },
-  "Mississippi|De Soto|Cotton": {
+  "Mississippi|DeSoto|Cotton": {
    "yield": 903.3333333333334,
    "unit": "lb/ac",
    "years": "1994, 1990, 1989",
@@ -34847,7 +34847,7 @@
    "latest_year": 2024,
    "status": "County recent"
   },
-  "New Mexico|Dona Ana|Cotton": {
+  "New Mexico|Doña Ana|Cotton": {
    "yield": 812,
    "unit": "lb/ac",
    "years": "2023, 2021, 2017",
@@ -34959,7 +34959,7 @@
    "latest_year": 2007,
    "status": "County old"
   },
-  "New Mexico|Dona Ana|Corn": {
+  "New Mexico|Doña Ana|Corn": {
    "yield": 0,
    "unit": "bu/ac",
    "years": "2007, 2006, 2005",
@@ -35022,7 +35022,7 @@
    "latest_year": 2006,
    "status": "County old"
   },
-  "New Mexico|Dona Ana|Sorghum": {
+  "New Mexico|Doña Ana|Sorghum": {
    "yield": 0,
    "unit": "bu/ac",
    "years": "2005, 2004, 2003",
@@ -35155,7 +35155,7 @@
    "latest_year": 2002,
    "status": "County old"
   },
-  "New Mexico|Dona Ana|Wheat": {
+  "New Mexico|Doña Ana|Wheat": {
    "yield": 89,
    "unit": "bu/ac",
    "years": "2002, 2001, 2000",
@@ -35638,7 +35638,7 @@
    "latest_year": 2007,
    "status": "County old"
   },
-  "North Dakota|La Moure|Corn": {
+  "North Dakota|LaMoure|Corn": {
    "yield": 168.6,
    "unit": "bu/ac",
    "years": "2007, 2006, 2005",
@@ -35897,7 +35897,7 @@
    "latest_year": 2000,
    "status": "County old"
   },
-  "North Dakota|La Moure|Potatoes": {
+  "North Dakota|LaMoure|Potatoes": {
    "yield": 369.6666666666667,
    "unit": "cwt/ac",
    "years": "2000, 1999, 1997",
@@ -36002,7 +36002,7 @@
    "latest_year": 1996,
    "status": "County old"
   },
-  "North Dakota|La Moure|Wheat": {
+  "North Dakota|LaMoure|Wheat": {
    "yield": 47.26666666666667,
    "unit": "bu/ac",
    "years": "1996, 1995, 1994",
@@ -36401,7 +36401,7 @@
    "latest_year": 1988,
    "status": "County old"
   },
-  "North Dakota|La Moure|Barley": {
+  "North Dakota|LaMoure|Barley": {
    "yield": 65,
    "unit": "bu/ac",
    "years": "1987, 1986",
@@ -41745,31 +41745,31 @@
    "status": "State old"
   },
   "Kansas|Soybeans": {
-   "yield": 57.9,
+   "yield": 62.4,
    "unit": "bu/ac",
-   "years": "2016, 2015, 2014",
-   "latest_year": 2016,
+   "years": "2018, 2016, 2015",
+   "latest_year": 2018,
    "status": "State old"
   },
   "New Mexico|Sorghum": {
-   "yield": 79.1,
+   "yield": 84.23333333333333,
    "unit": "bu/ac",
-   "years": "2016, 2015, 2014",
-   "latest_year": 2016,
+   "years": "2018, 2016, 2015",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Colorado|Sorghum": {
-   "yield": 72.66666666666667,
+   "yield": 75.33333333333333,
    "unit": "bu/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Kansas|Sorghum": {
-   "yield": 101,
+   "yield": 104,
    "unit": "bu/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Louisiana|Cotton": {
@@ -41780,10 +41780,10 @@
    "status": "State old"
   },
   "Nebraska|Sorghum": {
-   "yield": 100,
+   "yield": 101.33333333333333,
    "unit": "bu/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "New Mexico|Cotton": {
@@ -41794,24 +41794,24 @@
    "status": "State old"
   },
   "North Dakota|Corn": {
-   "yield": 140.53333333333333,
+   "yield": 161,
    "unit": "bu/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "North Dakota|Potatoes": {
-   "yield": 401.6666666666667,
+   "yield": 426.6666666666667,
    "unit": "cwt/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Oklahoma|Corn": {
-   "yield": 151.20000000000002,
+   "yield": 157,
    "unit": "bu/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Oklahoma|Cotton": {
@@ -41822,24 +41822,24 @@
    "status": "State old"
   },
   "Oklahoma|Sorghum": {
-   "yield": 74.93333333333334,
+   "yield": 87,
    "unit": "bu/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "South Dakota|Corn": {
-   "yield": 175.70000000000002,
+   "yield": 184.66666666666666,
    "unit": "bu/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Texas|Soybeans": {
-   "yield": 35.5,
+   "yield": 39.833333333333336,
    "unit": "bu/ac",
-   "years": "2009, 2008, 2007",
-   "latest_year": 2009,
+   "years": "2018, 2009, 2008",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Arizona|Barley": {
@@ -41857,10 +41857,10 @@
    "status": "State old"
   },
   "California|Wheat": {
-   "yield": 87.5,
+   "yield": 94.43333333333334,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Colorado|Barley": {
@@ -41871,10 +41871,10 @@
    "status": "State old"
   },
   "Colorado|Wheat": {
-   "yield": 63.666666666666664,
+   "yield": 69.66666666666667,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Idaho|Barley": {
@@ -41885,17 +41885,17 @@
    "status": "State old"
   },
   "Idaho|Wheat": {
-   "yield": 101.39999999999999,
+   "yield": 106.46666666666665,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Kansas|Wheat": {
-   "yield": 47.166666666666664,
+   "yield": 54.166666666666664,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Montana|Barley": {
@@ -41906,38 +41906,38 @@
    "status": "State old"
   },
   "Montana|Wheat": {
-   "yield": 64.76666666666667,
+   "yield": 71.33333333333333,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Nebraska|Wheat": {
-   "yield": 62,
+   "yield": 65,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "New Mexico|Corn": {
-   "yield": 183.33333333333334,
+   "yield": 175,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "New Mexico|Wheat": {
-   "yield": 57.56666666666666,
+   "yield": 65.89999999999999,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Oklahoma|Wheat": {
-   "yield": 46.333333333333336,
+   "yield": 49.5,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Oregon|Barley": {
@@ -41948,17 +41948,17 @@
    "status": "State old"
   },
   "Oregon|Wheat": {
-   "yield": 91.66666666666667,
+   "yield": 101.66666666666667,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Texas|Wheat": {
-   "yield": 45,
+   "yield": 52.333333333333336,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Utah|Barley": {
@@ -41969,10 +41969,10 @@
    "status": "State old"
   },
   "Utah|Wheat": {
-   "yield": 91.16666666666667,
+   "yield": 92.83333333333333,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Washington|Barley": {
@@ -41983,10 +41983,10 @@
    "status": "State old"
   },
   "Washington|Wheat": {
-   "yield": 96.56666666666666,
+   "yield": 103.06666666666666,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Wyoming|Barley": {
@@ -41997,45 +41997,45 @@
    "status": "State old"
   },
   "Wyoming|Corn": {
-   "yield": 137.33333333333334,
+   "yield": 152,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Wyoming|Wheat": {
-   "yield": 67,
+   "yield": 75,
    "unit": "bu/ac",
-   "years": "2008, 2007, 2006",
-   "latest_year": 2008,
+   "years": "2018, 2008, 2007",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Arizona|Sorghum": {
-   "yield": 91.66666666666667,
+   "yield": 92,
    "unit": "bu/ac",
-   "years": "2007, 2006, 2005",
-   "latest_year": 2007,
+   "years": "2018, 2007, 2006",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Montana|Corn": {
-   "yield": 144.66666666666666,
+   "yield": 153,
    "unit": "bu/ac",
-   "years": "2007, 2006, 2005",
-   "latest_year": 2007,
+   "years": "2018, 2007, 2006",
+   "latest_year": 2018,
    "status": "State old"
   },
   "North Dakota|Barley": {
-   "yield": 74.6,
+   "yield": 74.60000000000001,
    "unit": "bu/ac",
    "years": "2003, 2002, 2001",
    "latest_year": 2003,
    "status": "State old"
   },
   "North Dakota|Wheat": {
-   "yield": 56.76666666666667,
+   "yield": 64.93333333333334,
    "unit": "bu/ac",
-   "years": "2003, 2002, 2001",
-   "latest_year": 2003,
+   "years": "2018, 2003, 2002",
+   "latest_year": 2018,
    "status": "State old"
   },
   "California|Cotton": {
@@ -42044,6 +42044,2262 @@
    "years": "1987, 1986",
    "latest_year": 1987,
    "status": "State old"
+  },
+  "Indiana|Soybeans": {
+   "yield": 65,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Maryland|Wheat": {
+   "yield": 71,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Louisiana|Corn": {
+   "yield": 195,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Arkansas|Wheat": {
+   "yield": 55,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Virginia|Corn": {
+   "yield": 200,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Tennessee|Soybeans": {
+   "yield": 55,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Michigan|Sorghum": {
+   "yield": 128,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Utah|Potatoes": {
+   "yield": 200,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Wisconsin|Potatoes": {
+   "yield": 443,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Tennessee|Wheat": {
+   "yield": 70,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Mississippi|Soybeans": {
+   "yield": 65,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Michigan|Wheat": {
+   "yield": 91,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "North Carolina|Wheat": {
+   "yield": 77,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Alaska|Potatoes": {
+   "yield": 367,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Michigan|Soybeans": {
+   "yield": 60,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "New York|Potatoes": {
+   "yield": 310,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Virginia|Soybeans": {
+   "yield": 61,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Florida|Corn": {
+   "yield": 185,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Kansas|Potatoes": {
+   "yield": 400,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Alabama|Soybeans": {
+   "yield": 66,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Arkansas|Corn": {
+   "yield": 184,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "New Jersey|Wheat": {
+   "yield": 54,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Texas|Potatoes": {
+   "yield": 264,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Georgia|Wheat": {
+   "yield": 68,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Washington|Potatoes": {
+   "yield": 645,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "North Carolina|Potatoes": {
+   "yield": 440,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Illinois|Corn": {
+   "yield": 214,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Minnesota|Wheat": {
+   "yield": 50,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "California|Potatoes": {
+   "yield": 389,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "South Dakota|Soybeans": {
+   "yield": 58,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Michigan|Potatoes": {
+   "yield": 368,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Ohio|Soybeans": {
+   "yield": 67,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Connecticut|Potatoes": {
+   "yield": 246,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Iowa|Soybeans": {
+   "yield": 58,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Ohio|Corn": {
+   "yield": 214,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "New Jersey|Corn": {
+   "yield": 194,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Alabama|Potatoes": {
+   "yield": 280,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Mississippi|Potatoes": {
+   "yield": 200,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Oregon|Corn": {
+   "yield": 261,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Pennsylvania|Soybeans": {
+   "yield": 80,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Nebraska|Potatoes": {
+   "yield": 452,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Oklahoma|Potatoes": {
+   "yield": 259,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Arizona|Potatoes": {
+   "yield": 267,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Georgia|Potatoes": {
+   "yield": 200,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Alabama|Wheat": {
+   "yield": 78,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Colorado|Potatoes": {
+   "yield": 479,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "South Carolina|Wheat": {
+   "yield": 75,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Maine|Potatoes": {
+   "yield": 351,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Maryland|Potatoes": {
+   "yield": 357,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Louisiana|Soybeans": {
+   "yield": 62,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Rhode Island|Potatoes": {
+   "yield": 240,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Arkansas|Potatoes": {
+   "yield": 162,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "North Dakota|Soybeans": {
+   "yield": 55,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Delaware|Wheat": {
+   "yield": 78,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Wisconsin|Corn": {
+   "yield": 213,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Washington|Corn": {
+   "yield": 256,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Idaho|Corn": {
+   "yield": 218,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Missouri|Soybeans": {
+   "yield": 54,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Missouri|Potatoes": {
+   "yield": 300,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "South Dakota|Potatoes": {
+   "yield": 140,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Minnesota|Potatoes": {
+   "yield": 465,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Indiana|Wheat": {
+   "yield": 74,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Minnesota|Corn": {
+   "yield": 206,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Hawaii|Potatoes": {
+   "yield": 402,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "West Virginia|Potatoes": {
+   "yield": 440,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "North Carolina|Corn": {
+   "yield": 194,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Tennessee|Potatoes": {
+   "yield": 440,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Wisconsin|Soybeans": {
+   "yield": 59,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "New York|Corn": {
+   "yield": 182,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Virginia|Potatoes": {
+   "yield": 367,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Georgia|Soybeans": {
+   "yield": 40,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Maine|Corn": {
+   "yield": 175,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Ohio|Potatoes": {
+   "yield": 337,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "California|Corn": {
+   "yield": 183,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Iowa|Potatoes": {
+   "yield": 198,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Illinois|Sorghum": {
+   "yield": 110,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Ohio|Wheat": {
+   "yield": 71,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Louisiana|Potatoes": {
+   "yield": 130,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Oklahoma|Soybeans": {
+   "yield": 55,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Florida|Potatoes": {
+   "yield": 245,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Wisconsin|Wheat": {
+   "yield": 70,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Montana|Sorghum": {
+   "yield": 60,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Tennessee|Corn": {
+   "yield": 222,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "California|Sorghum": {
+   "yield": 70,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Illinois|Soybeans": {
+   "yield": 66,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Mississippi|Corn": {
+   "yield": 199,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Kentucky|Corn": {
+   "yield": 207,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "South Carolina|Corn": {
+   "yield": 191,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "New Jersey|Soybeans": {
+   "yield": 45,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Kentucky|Soybeans": {
+   "yield": 62,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Montana|Potatoes": {
+   "yield": 378,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Maryland|Soybeans": {
+   "yield": 52,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Georgia|Corn": {
+   "yield": 209,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Wyoming|Soybeans": {
+   "yield": 15,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Hawaii|Corn": {
+   "yield": 59,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Idaho|Potatoes": {
+   "yield": 451,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Iowa|Corn": {
+   "yield": 203,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Hawaii|Soybeans": {
+   "yield": 50,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Missouri|Corn": {
+   "yield": 196,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Montana|Soybeans": {
+   "yield": 41,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Arkansas|Sorghum": {
+   "yield": 70,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Colorado|Soybeans": {
+   "yield": 51,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Virginia|Wheat": {
+   "yield": 80,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Oregon|Potatoes": {
+   "yield": 535,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Nevada|Corn": {
+   "yield": 167,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Arizona|Corn": {
+   "yield": 231,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Pennsylvania|Corn": {
+   "yield": 275,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "South Carolina|Soybeans": {
+   "yield": 52,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "North Carolina|Soybeans": {
+   "yield": 51,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "South Dakota|Wheat": {
+   "yield": 63,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Maryland|Corn": {
+   "yield": 193,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Indiana|Corn": {
+   "yield": 209,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "New Jersey|Potatoes": {
+   "yield": 291,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Nevada|Wheat": {
+   "yield": 109,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Kentucky|Potatoes": {
+   "yield": 300,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Michigan|Corn": {
+   "yield": 196,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Illinois|Wheat": {
+   "yield": 77,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Arizona|Wheat": {
+   "yield": 105,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Georgia|Sorghum": {
+   "yield": 99,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Florida|Soybeans": {
+   "yield": 46,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Wyoming|Sorghum": {
+   "yield": 70,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Minnesota|Soybeans": {
+   "yield": 57,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Missouri|Wheat": {
+   "yield": 69,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Utah|Corn": {
+   "yield": 213,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Pennsylvania|Potatoes": {
+   "yield": 304,
+   "unit": "cwt/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Alabama|Corn": {
+   "yield": 216,
+   "unit": "bu/ac",
+   "years": 2018,
+   "latest_year": 2018,
+   "status": "State old"
+  }
+ },
+ "yield_state_all": {
+  "Alabama|Corn": {
+   "yield": 142.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Alabama|Cotton": {
+   "yield": 900.3333333333334,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Alabama|Soybeans": {
+   "yield": 37,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Alabama|Wheat": {
+   "yield": 72.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Alaska|Barley": {
+   "yield": 43.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Alaska|Potatoes": {
+   "yield": 283.3333333333333,
+   "unit": "cwt/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Arizona|Barley": {
+   "yield": 113.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Arizona|Corn": {
+   "yield": 209.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Arizona|Cotton": {
+   "yield": 1353,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Arizona|Wheat": {
+   "yield": 109.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Arkansas|Corn": {
+   "yield": 184,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Arkansas|Cotton": {
+   "yield": 1291.6666666666667,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Arkansas|Sorghum": {
+   "yield": 76,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Arkansas|Soybeans": {
+   "yield": 54.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Arkansas|Wheat": {
+   "yield": 56.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "California|Barley": {
+   "yield": 68.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "California|Corn": {
+   "yield": 177.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "California|Cotton": {
+   "yield": 1961,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "California|Potatoes": {
+   "yield": 430,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "California|Wheat": {
+   "yield": 86.93333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Colorado|Barley": {
+   "yield": 134,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Colorado|Corn": {
+   "yield": 123.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Colorado|Potatoes": {
+   "yield": 405,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Colorado|Sorghum": {
+   "yield": 38,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Colorado|Wheat": {
+   "yield": 38,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Delaware|Barley": {
+   "yield": 91.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Delaware|Corn": {
+   "yield": 183.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Delaware|Soybeans": {
+   "yield": 46.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Delaware|Wheat": {
+   "yield": 83.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Florida|Corn": {
+   "yield": 151.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Florida|Cotton": {
+   "yield": 729.6666666666666,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Florida|Potatoes": {
+   "yield": 280,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Florida|Soybeans": {
+   "yield": 35.666666666666664,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Florida|Wheat": {
+   "yield": 34.333333333333336,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Georgia|Corn": {
+   "yield": 174.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Georgia|Cotton": {
+   "yield": 946.6666666666666,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Georgia|Sorghum": {
+   "yield": 53.666666666666664,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Georgia|Soybeans": {
+   "yield": 46.333333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Georgia|Wheat": {
+   "yield": 60,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Idaho|Barley": {
+   "yield": 111,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Idaho|Corn": {
+   "yield": 206,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Idaho|Potatoes": {
+   "yield": 436.6666666666667,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Idaho|Wheat": {
+   "yield": 89.53333333333335,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Illinois|Corn": {
+   "yield": 212.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Illinois|Potatoes": {
+   "yield": 388.3333333333333,
+   "unit": "cwt/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Illinois|Sorghum": {
+   "yield": 95.66666666666667,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Illinois|Soybeans": {
+   "yield": 63.166666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Illinois|Wheat": {
+   "yield": 87,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Indiana|Corn": {
+   "yield": 201.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Indiana|Soybeans": {
+   "yield": 59.833333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Indiana|Wheat": {
+   "yield": 90,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Iowa|Corn": {
+   "yield": 207.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Iowa|Soybeans": {
+   "yield": 60.5,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Iowa|Wheat": {
+   "yield": 63,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Kansas|Barley": {
+   "yield": 51.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Kansas|Corn": {
+   "yield": 131,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Kansas|Cotton": {
+   "yield": 837.6666666666666,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Kansas|Potatoes": {
+   "yield": 370,
+   "unit": "cwt/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Kansas|Sorghum": {
+   "yield": 69,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Kansas|Soybeans": {
+   "yield": 36.5,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Kansas|Wheat": {
+   "yield": 43,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Kentucky|Corn": {
+   "yield": 177.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Kentucky|Soybeans": {
+   "yield": 48.333333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Kentucky|Wheat": {
+   "yield": 81.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Louisiana|Corn": {
+   "yield": 184.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Louisiana|Cotton": {
+   "yield": 1097.3333333333333,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Louisiana|Sorghum": {
+   "yield": 92.33333333333333,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Louisiana|Soybeans": {
+   "yield": 48.5,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Louisiana|Wheat": {
+   "yield": 52,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Maine|Barley": {
+   "yield": 63,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Maine|Potatoes": {
+   "yield": 330,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Maryland|Barley": {
+   "yield": 91.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Maryland|Corn": {
+   "yield": 159.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Maryland|Potatoes": {
+   "yield": 310,
+   "unit": "cwt/ac",
+   "years": "2018, 2017",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Maryland|Soybeans": {
+   "yield": 45,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Maryland|Wheat": {
+   "yield": 79.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Michigan|Barley": {
+   "yield": 54,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Michigan|Corn": {
+   "yield": 175.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Michigan|Potatoes": {
+   "yield": 430,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Michigan|Soybeans": {
+   "yield": 47.833333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Michigan|Wheat": {
+   "yield": 86.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Minnesota|Barley": {
+   "yield": 73,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Minnesota|Corn": {
+   "yield": 186.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Minnesota|Potatoes": {
+   "yield": 423.3333333333333,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Minnesota|Soybeans": {
+   "yield": 48.5,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Minnesota|Wheat": {
+   "yield": 66.5,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Mississippi|Corn": {
+   "yield": 182.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Mississippi|Cotton": {
+   "yield": 1135.6666666666667,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Mississippi|Sorghum": {
+   "yield": 83.66666666666667,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Mississippi|Soybeans": {
+   "yield": 56,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Mississippi|Wheat": {
+   "yield": 54,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Missouri|Corn": {
+   "yield": 173.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Missouri|Cotton": {
+   "yield": 1255,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Missouri|Potatoes": {
+   "yield": 271.6666666666667,
+   "unit": "cwt/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Missouri|Sorghum": {
+   "yield": 100.66666666666667,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Missouri|Soybeans": {
+   "yield": 49,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Missouri|Wheat": {
+   "yield": 75,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Montana|Barley": {
+   "yield": 51.333333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Montana|Corn": {
+   "yield": 115.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Montana|Potatoes": {
+   "yield": 341.6666666666667,
+   "unit": "cwt/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Montana|Wheat": {
+   "yield": 36.03333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Nebraska|Corn": {
+   "yield": 188,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Nebraska|Potatoes": {
+   "yield": 486.6666666666667,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Nebraska|Sorghum": {
+   "yield": 81.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Nebraska|Soybeans": {
+   "yield": 58.166666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Nebraska|Wheat": {
+   "yield": 47,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Nevada|Wheat": {
+   "yield": 96.83333333333333,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "New Jersey|Corn": {
+   "yield": 162,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "New Jersey|Potatoes": {
+   "yield": 282.5,
+   "unit": "cwt/ac",
+   "years": "2018, 2017",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "New Jersey|Soybeans": {
+   "yield": 41.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "New Jersey|Wheat": {
+   "yield": 73,
+   "unit": "bu/ac",
+   "years": "2023, 2022, 2021",
+   "latest_year": 2023,
+   "status": "State all-practice recent"
+  },
+  "New Mexico|Corn": {
+   "yield": 161.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "New Mexico|Cotton": {
+   "yield": 705,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "New Mexico|Sorghum": {
+   "yield": 38,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "New Mexico|Wheat": {
+   "yield": 18,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "New York|Barley": {
+   "yield": 59.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "New York|Corn": {
+   "yield": 156,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "New York|Potatoes": {
+   "yield": 270,
+   "unit": "cwt/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "New York|Soybeans": {
+   "yield": 47.333333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "New York|Wheat": {
+   "yield": 75.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Carolina|Barley": {
+   "yield": 74,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Carolina|Corn": {
+   "yield": 126,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Carolina|Cotton": {
+   "yield": 996,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Carolina|Potatoes": {
+   "yield": 213.33333333333334,
+   "unit": "cwt/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "North Carolina|Sorghum": {
+   "yield": 56.666666666666664,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "North Carolina|Soybeans": {
+   "yield": 37.833333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Carolina|Wheat": {
+   "yield": 62.333333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Dakota|Barley": {
+   "yield": 74.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Dakota|Corn": {
+   "yield": 150,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Dakota|Potatoes": {
+   "yield": 350,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Dakota|Soybeans": {
+   "yield": 35.833333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "North Dakota|Wheat": {
+   "yield": 52.26666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Ohio|Corn": {
+   "yield": 186.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Ohio|Soybeans": {
+   "yield": 53.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Ohio|Wheat": {
+   "yield": 87,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oklahoma|Corn": {
+   "yield": 123,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oklahoma|Cotton": {
+   "yield": 724.3333333333334,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oklahoma|Sorghum": {
+   "yield": 48,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oklahoma|Soybeans": {
+   "yield": 25,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oklahoma|Wheat": {
+   "yield": 34.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oregon|Barley": {
+   "yield": 41,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oregon|Corn": {
+   "yield": 219.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oregon|Potatoes": {
+   "yield": 621.6666666666666,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Oregon|Wheat": {
+   "yield": 65.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Other States|Barley": {
+   "yield": 24.5,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Other States|Corn": {
+   "yield": 0,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Other States|Potatoes": {
+   "yield": 0,
+   "unit": "cwt/ac",
+   "years": "2024, 2023, 2018",
+   "latest_year": 2024,
+   "status": "State all-practice recent"
+  },
+  "Other States|Sorghum": {
+   "yield": 55.3,
+   "unit": "bu/ac",
+   "years": "2018, 2017",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Other States|Soybeans": {
+   "yield": 0,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Pennsylvania|Barley": {
+   "yield": 80.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Pennsylvania|Corn": {
+   "yield": 148.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Pennsylvania|Soybeans": {
+   "yield": 45.333333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Pennsylvania|Wheat": {
+   "yield": 74.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Carolina|Corn": {
+   "yield": 129.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Carolina|Cotton": {
+   "yield": 929.6666666666666,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Carolina|Soybeans": {
+   "yield": 34.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Carolina|Wheat": {
+   "yield": 57.333333333333336,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Dakota|Barley": {
+   "yield": 53,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Dakota|Corn": {
+   "yield": 162.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Dakota|Sorghum": {
+   "yield": 82,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Dakota|Soybeans": {
+   "yield": 44.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "South Dakota|Wheat": {
+   "yield": 50.699999999999996,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Tennessee|Corn": {
+   "yield": 162.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Tennessee|Cotton": {
+   "yield": 1063.6666666666667,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Tennessee|Soybeans": {
+   "yield": 45,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Tennessee|Wheat": {
+   "yield": 76.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Texas|Corn": {
+   "yield": 123,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Texas|Cotton": {
+   "yield": 637.6666666666666,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Texas|Potatoes": {
+   "yield": 450,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Texas|Sorghum": {
+   "yield": 54.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Texas|Soybeans": {
+   "yield": 29.666666666666668,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Texas|Wheat": {
+   "yield": 35,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Utah|Barley": {
+   "yield": 79,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Utah|Corn": {
+   "yield": 174.66666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Utah|Wheat": {
+   "yield": 51,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Virginia|Barley": {
+   "yield": 84.66666666666667,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Virginia|Corn": {
+   "yield": 146.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Virginia|Cotton": {
+   "yield": 1128.3333333333333,
+   "unit": "lb/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Virginia|Potatoes": {
+   "yield": 263.3333333333333,
+   "unit": "cwt/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Virginia|Soybeans": {
+   "yield": 40,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Virginia|Wheat": {
+   "yield": 70,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Washington|Barley": {
+   "yield": 56,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Washington|Corn": {
+   "yield": 242,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Washington|Potatoes": {
+   "yield": 626.6666666666666,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Washington|Wheat": {
+   "yield": 59.06666666666666,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "West Virginia|Corn": {
+   "yield": 136,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "West Virginia|Soybeans": {
+   "yield": 52.666666666666664,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "West Virginia|Wheat": {
+   "yield": 58.666666666666664,
+   "unit": "bu/ac",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State all-practice old"
+  },
+  "Wisconsin|Barley": {
+   "yield": 51.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Wisconsin|Corn": {
+   "yield": 179.33333333333334,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Wisconsin|Potatoes": {
+   "yield": 418.3333333333333,
+   "unit": "cwt/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Wisconsin|Soybeans": {
+   "yield": 51.666666666666664,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Wisconsin|Wheat": {
+   "yield": 78,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Wyoming|Barley": {
+   "yield": 109.33333333333333,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Wyoming|Corn": {
+   "yield": 151,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
+  },
+  "Wyoming|Wheat": {
+   "yield": 30.333333333333332,
+   "unit": "bu/ac",
+   "years": "2025, 2024, 2023",
+   "latest_year": 2025,
+   "status": "State all-practice recent"
   }
  },
  "price_state": {
@@ -42166,6 +44422,13 @@
    "latest_year": 1972,
    "status": "State old"
   },
+  "Arkansas|Sorghum": {
+   "price": 2.9848,
+   "unit": "$/bu",
+   "years": "2017, 2016",
+   "latest_year": 2017,
+   "status": "State old"
+  },
   "Arkansas|Soybeans": {
    "price": 12.100000000000001,
    "unit": "$/bu",
@@ -42232,6 +44495,13 @@
   "Colorado|Potatoes": {
    "price": 11.326,
    "unit": "$/cwt",
+   "years": "2025, 2024, 2023, 2022, 2021",
+   "latest_year": 2025,
+   "status": "State recent"
+  },
+  "Colorado|Sorghum": {
+   "price": 4.88208,
+   "unit": "$/bu",
    "years": "2025, 2024, 2023, 2022, 2021",
    "latest_year": 2025,
    "status": "State recent"
@@ -42355,6 +44625,13 @@
    "latest_year": 1965,
    "status": "State old"
   },
+  "Georgia|Sorghum": {
+   "price": 4.056266666666667,
+   "unit": "$/bu",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State old"
+  },
   "Georgia|Soybeans": {
    "price": 12.46,
    "unit": "$/bu",
@@ -42422,6 +44699,13 @@
    "price": 9.402000000000001,
    "unit": "$/cwt",
    "years": "2018, 2017, 2016, 2015, 2014",
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Illinois|Sorghum": {
+   "price": 3.3450666666666664,
+   "unit": "$/bu",
+   "years": "2018, 2017, 2016",
    "latest_year": 2018,
    "status": "State old"
   },
@@ -42537,6 +44821,13 @@
    "latest_year": 2018,
    "status": "State old"
   },
+  "Kansas|Sorghum": {
+   "price": 5.015359999999999,
+   "unit": "$/bu",
+   "years": "2025, 2024, 2023, 2022, 2021",
+   "latest_year": 2025,
+   "status": "State recent"
+  },
   "Kansas|Soybeans": {
    "price": 11.82,
    "unit": "$/bu",
@@ -42612,6 +44903,13 @@
    "unit": "$/cwt",
    "years": "1989, 1988, 1987, 1986, 1985",
    "latest_year": 1989,
+   "status": "State old"
+  },
+  "Louisiana|Sorghum": {
+   "price": 3.4216,
+   "unit": "$/bu",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
    "status": "State old"
   },
   "Louisiana|Soybeans": {
@@ -42796,6 +45094,13 @@
    "latest_year": 1978,
    "status": "State old"
   },
+  "Mississippi|Sorghum": {
+   "price": 3.2451999999999996,
+   "unit": "$/bu",
+   "years": "2017, 2016",
+   "latest_year": 2017,
+   "status": "State old"
+  },
   "Mississippi|Soybeans": {
    "price": 12.059999999999999,
    "unit": "$/bu",
@@ -42835,6 +45140,13 @@
    "price": 11.52,
    "unit": "$/cwt",
    "years": "2018, 2017, 2016, 2015, 2014",
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "Missouri|Sorghum": {
+   "price": 3.2106666666666666,
+   "unit": "$/bu",
+   "years": "2018, 2017, 2016",
    "latest_year": 2018,
    "status": "State old"
   },
@@ -42897,6 +45209,13 @@
   "Nebraska|Potatoes": {
    "price": 13.36,
    "unit": "$/cwt",
+   "years": "2025, 2024, 2023, 2022, 2021",
+   "latest_year": 2025,
+   "status": "State recent"
+  },
+  "Nebraska|Sorghum": {
+   "price": 4.91568,
+   "unit": "$/bu",
    "years": "2025, 2024, 2023, 2022, 2021",
    "latest_year": 2025,
    "status": "State recent"
@@ -43027,6 +45346,13 @@
    "latest_year": 2009,
    "status": "State old"
   },
+  "New Mexico|Sorghum": {
+   "price": 3.4850666666666665,
+   "unit": "$/bu",
+   "years": "2018, 2017, 2016",
+   "latest_year": 2018,
+   "status": "State old"
+  },
   "New Mexico|Wheat": {
    "price": 6.3,
    "unit": "$/bu",
@@ -43094,6 +45420,13 @@
    "price": 11.64,
    "unit": "$/cwt",
    "years": "2018, 2017, 2016, 2012, 2011",
+   "latest_year": 2018,
+   "status": "State old"
+  },
+  "North Carolina|Sorghum": {
+   "price": 3.658666666666667,
+   "unit": "$/bu",
+   "years": "2018, 2017, 2016",
    "latest_year": 2018,
    "status": "State old"
   },
@@ -43209,6 +45542,13 @@
    "latest_year": 1968,
    "status": "State old"
   },
+  "Oklahoma|Sorghum": {
+   "price": 4.9302399999999995,
+   "unit": "$/bu",
+   "years": "2025, 2024, 2023, 2022, 2021",
+   "latest_year": 2025,
+   "status": "State recent"
+  },
   "Oklahoma|Soybeans": {
    "price": 11.620000000000001,
    "unit": "$/bu",
@@ -43263,6 +45603,13 @@
    "unit": "$/cwt",
    "years": "2017, 2016, 2015, 2014, 2013",
    "latest_year": 2017,
+   "status": "State old"
+  },
+  "Other States|Sorghum": {
+   "price": 3.5616,
+   "unit": "$/bu",
+   "years": 2018,
+   "latest_year": 2018,
    "status": "State old"
   },
   "Pennsylvania|Barley": {
@@ -43377,6 +45724,13 @@
    "latest_year": 2003,
    "status": "State old"
   },
+  "South Dakota|Sorghum": {
+   "price": 4.85296,
+   "unit": "$/bu",
+   "years": "2025, 2024, 2023, 2022, 2021",
+   "latest_year": 2025,
+   "status": "State recent"
+  },
   "South Dakota|Soybeans": {
    "price": 11.693999999999999,
    "unit": "$/bu",
@@ -43457,6 +45811,13 @@
   "Texas|Potatoes": {
    "price": 15.84,
    "unit": "$/cwt",
+   "years": "2025, 2024, 2023, 2022, 2021",
+   "latest_year": 2025,
+   "status": "State recent"
+  },
+  "Texas|Sorghum": {
+   "price": 5.21584,
+   "unit": "$/bu",
    "years": "2025, 2024, 2023, 2022, 2021",
    "latest_year": 2025,
    "status": "State recent"
@@ -43718,6 +46079,13 @@
   "Potatoes": {
    "price": 11.66,
    "unit": "$/cwt",
+   "years": "2025, 2024, 2023, 2022, 2021",
+   "latest_year": 2025,
+   "status": "National recent"
+  },
+  "Sorghum": {
+   "price": 4.99968,
+   "unit": "$/bu",
    "years": "2025, 2024, 2023, 2022, 2021",
    "latest_year": 2025,
    "status": "National recent"
