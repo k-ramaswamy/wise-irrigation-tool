@@ -1,21 +1,30 @@
 """
 WISE — Water & Irrigation Systems Evaluation
-Flask backend, v6 parity edition.
+Flask backend, v6.1.2 parity edition.
 
-The calculation engine mirrors reference/System_upgrade_v6.xlsm (the model of record)
+The calculation engine mirrors reference/System_upgrade_v6_1_2.xlsm (the model of record)
 cell by cell; comments cite the workbook cell each step comes from. Every model
 parameter is read from data/app_data.json, which scripts/generate_data.py exports from
 the workbook. Nothing model-related is hard-coded here.
 
 calculate_wise(inputs, data) is a pure function: same inputs + data → same result, no
 globals, no I/O, no mutation.
+
+/export returns the farmer's inputs in a copy of the same workbook (wise_excel_export.py),
+so Excel recalculates every result itself from the model of record.
 """
+import datetime
+import hashlib
+import io
 import json
 import math
 import os
+import re
 from decimal import ROUND_HALF_UP, Decimal
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_file
+
+from wise_excel_export import CELLS_V6_1_2, fill_workbook
 
 NO_IRRIGATION = "No Irrigation System"
 SURFACE_WATER = "Surface Water"
@@ -109,9 +118,10 @@ def _resolve_energy(state, energy_source, data):
 
 
 def _resolve_yield(state, county, crop, custom_yield, data):
-    """INPUTS!AE6:AE19 → effective yield (INPUTS_UI!D25) and its message."""
+    """INPUTS!AE6:AE19 (+ AE90:AE93, v6.1) → effective yield (INPUTS_UI!D27) and its message."""
     cty = data["yield_county"].get(f"{state}|{county}|{crop}") if state and county and crop else None
     sta = data["yield_state"].get(f"{state}|{crop}") if state and crop else None
+    alp = data.get("yield_state_all", {}).get(f"{state}|{crop}") if state and crop else None
     if cty and cty["status"] == "County recent":
         source = "County recent"
     elif sta and sta["status"] == "State recent":
@@ -120,9 +130,12 @@ def _resolve_yield(state, county, crop, custom_yield, data):
         source = "County old"
     elif sta and sta["yield"] is not None:
         source = "State old"
+    elif alp and alp["yield"] is not None:
+        source = "State all-practice"                                              # v6.1 fallback
     else:
         source = "None"                                                            # AE14
-    rec = cty if source.startswith("County") else sta if source.startswith("State") else None
+    rec = (cty if source.startswith("County") else alp if source == "State all-practice"
+           else sta if source.startswith("State") else None)
     auto = _num(rec["yield"]) if rec else None                                    # AE15
     unit = rec["unit"] if rec else None                                           # AE16
     years = rec["years"] if rec else None                                         # AE17
@@ -136,6 +149,10 @@ def _resolve_yield(state, county, crop, custom_yield, data):
         data_msg = f"Only older county data available {detail} - review or enter a custom yield."
     elif source == "State old":
         data_msg = f"Only older state data available {detail} - review or enter a custom yield."
+    elif source == "State all-practice":
+        older = ", older data" if alp["status"] == "State all-practice old" else ""
+        data_msg = (f"No irrigated yield data for {crop} in {state} - using the NASS all-practice state yield "
+                    f"(irrigated + rainfed{older}; {years}; {unit}). Review or enter a custom yield.")
     else:
         data_msg = f"No county or state yield data for {crop} in {state} - enter a custom yield below."
 
@@ -165,9 +182,11 @@ def _resolve_price(state, crop, custom_price, data):
         source = "National recent"
     elif sta and sta["price"] is not None:
         source = "State old"
+    elif nat and nat["price"] is not None:
+        source = "National old"                                                    # v6.1 fallback
     else:
         source = "None"                                                            # AE31
-    rec = nat if source == "National recent" else sta if source.startswith("State") else None
+    rec = nat if source.startswith("National") else sta if source.startswith("State") else None
     auto = _num(rec["price"]) if rec else None                                    # AE32
     unit = rec["unit"] if rec else None                                           # AE33
     years = rec["years"] if rec else None                                         # AE34
@@ -179,6 +198,8 @@ def _resolve_price(state, crop, custom_price, data):
         data_msg = f"No recent state price - using national 5-year average {detail}."
     elif source == "State old":
         data_msg = f"Only older state price data available {detail} - review or enter a custom price."
+    elif source == "National old":
+        data_msg = f"Only older national price data available {detail} - review or enter a custom price."
     else:
         data_msg = f"No state or national price for {crop} - enter a custom price below."
 
@@ -223,7 +244,7 @@ def resolve_inputs(inputs, data):
     state, county, crop = t("state"), t("county"), t("crop")
     current, upgrade = t("current_system"), t("upgrade_scenario")
     irr_src, energy_src = t("irrigation_source"), t("energy_source")
-    irrigated, scenario = t("irrigated"), t("water_scenario")
+    scenario = t("water_scenario")
     acres, well, psi, pump_eff = n("acres"), n("well_depth_ft"), n("operating_pressure_psi"), n("pump_efficiency")
     gross, net = n("gross_irrigation_in"), n("net_crop_water_in")
     incentive, horizon = n("incentive"), n("horizon_yr")
@@ -231,6 +252,8 @@ def resolve_inputs(inputs, data):
     rainfed = n("rainfed_yield")
     custom_cost = n("custom_upgrade_cost")
     is_no_irr = current == NO_IRRIGATION
+    # v6.1.2: "Irrigated?" is no longer asked; it follows Current system (INPUTS_UI!D23)
+    irrigated = None if current is None else ("No" if is_no_irr else "Yes")
 
     energy = _resolve_energy(state, energy_src, data)
     tdh = (None if psi is None else                                                # INPUTS_UI!I17
@@ -284,7 +307,7 @@ def resolve_inputs(inputs, data):
         ("crop", "Crop type", crop is None),
         ("custom_yield", "Expected yield", yld["value"] is None or yld["value"] <= 0),
         ("custom_price", "Market price", price["value"] is None or price["value"] <= 0),
-        ("irrigated", "Irrigated?", irrigated is None),
+        # INPUTS!AE67 "Irrigated?" is automatic in v6.1.2 and never missing
         ("gross_irrigation_in",
          "Planned irrigation water available" if is_no_irr else "Gross irrigation applied",
          uses_gross and (gross is None or gross <= 0)),
@@ -344,6 +367,7 @@ def resolve_inputs(inputs, data):
             "price": price["value"], "price_auto": price["auto"], "price_unit": price["unit"],
             "price_source": price["source"], "price_level": price["level"],
             "prod_cost": prod["value"], "prod_cost_auto": prod["auto"], "prod_cost_level": prod["level"],
+            "irrigated": irrigated,
             "reduction": reduction, "available_water": available,
             "upgrade_cost": upgrade_cost, "upgrade_cost_budget": budget,
             "current_net_irrigation": implied_net, "current_efficiency": current_eff,
@@ -422,7 +446,8 @@ def calculate_wise(inputs, data):
         revenue = max(0.0, a["yield"] - n_("rainfed_yield")) * a["price"] * acres
     else:
         revenue = 0.0
-    water_cap = n_("gross_irrigation_in") if is_no_irr else b_water * (1 - a["reduction"])   # W
+    # Results_calc!W (v6.1): the supply cut applies to planned water on a rainfed field too
+    water_cap = (n_("gross_irrigation_in") if is_no_irr else b_water) * (1 - a["reduction"])
 
     rows = []
     for name in data["evaluated_systems"]:
@@ -478,14 +503,14 @@ def calculate_wise(inputs, data):
 
     max_h = max(row["water_saved_pct"] for row in rows)                             # V5
     best_water = next(row["system"] for row in rows if row["water_saved_pct"] == max_h)   # V4
-    if rec:                                                                         # V3
+    if rec:                                                                         # V3 (v6.1)
         status = "Recommended"
+    elif not any(row["eligible"] == "Eligible" for row in rows):
+        status = "No eligible upgrade - the current system is already at least as efficient as every option"
     elif not any(row["meets_water"] == "Meets" for row in rows):
         status = "No evaluated upgrade meets the selected water constraint"
-    elif not any(row["meets_water"] == "Meets" and row["econ_status"] == "Positive NPV" for row in rows):
-        status = "Water-feasible alternatives are not economically attractive"
     else:
-        status = "No eligible upgrade available"
+        status = "Water-feasible alternatives are not economically attractive"
 
     if rec is None:                                                                 # RESULTS!D24
         priority = "Low"
@@ -499,12 +524,18 @@ def calculate_wise(inputs, data):
     if rec is None or rec["npv"] <= 0:                                              # RESULTS!D26
         rationale = ("No upgrade has a positive NPV under the selected assumptions. Keeping the "
                      "current system is recommended unless water conservation is the primary objective.")
-    else:
-        pb = rec["payback"] if isinstance(rec["payback"], str) else fmt_fixed(rec["payback"], 1)
-        rationale = (f"{rec['system']} provides the highest positive NPV among the evaluated systems. "
-                     f"It reduces applied water use by {fmt_pct(rec['water_saved_pct'])} and generates "
-                     f"estimated annual net savings of {fmt_money(rec['annual_net_savings'])} per year, "
-                     f"with a payback period of {pb} years.")
+    else:                                                                           # v6.1 wording
+        pb_text = (f"a payback period of {fmt_fixed(rec['payback'], 1)} years" if isinstance(rec["payback"], (int, float))
+                   else "simple payback not reached within the analysis horizon")
+        lead = f"{rec['system']} provides the highest positive NPV among the evaluated systems. "
+        if is_no_irr:
+            rationale = (lead + f"Irrigating this rainfed field applies {fmt_fixed(rec['applied_water'], 1)} in/ac/yr "
+                         f"of water and generates estimated annual net benefits of "
+                         f"{fmt_money(rec['annual_net_savings'])} per year, with {pb_text}.")
+        else:
+            rationale = (lead + f"It reduces applied water use by {fmt_pct(rec['water_saved_pct'])} and generates "
+                         f"estimated annual net savings of {fmt_money(rec['annual_net_savings'])} per year, "
+                         f"with {pb_text}.")
 
     out.update(
         baseline=out["baseline"], systems=rows,
@@ -530,7 +561,31 @@ def calculate_wise(inputs, data):
 # ── Flask app ─────────────────────────────────────────────────────────────
 
 app = Flask(__name__)
-DATA = load_data(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "app_data.json"))
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = load_data(os.path.join(ROOT, "data", "app_data.json"))
+
+# The Excel download is filled into the same workbook the data was exported from.
+with open(os.path.join(ROOT, "reference", DATA["source"]["workbook"]), "rb") as _f:
+    TEMPLATE = _f.read()
+if hashlib.sha256(TEMPLATE).hexdigest() != DATA["source"]["sha256"]:
+    raise RuntimeError("reference workbook does not match data/app_data.json - re-run scripts/generate_data.py")
+
+# Form fields that are numbers in the workbook (the browser sends every value as text)
+TEXT_FIELDS = {"state", "county", "current_system", "irrigation_source", "energy_source", "crop",
+               "water_scenario", "upgrade_scenario"}
+
+
+def excel_inputs(inputs):
+    """The form values for the workbook's 26 input cells, typed as Excel expects them."""
+    out = {}
+    for field in CELLS_V6_1_2:
+        v = inputs.get(field)
+        v = _text(v) if field in TEXT_FIELDS else _num(v)
+        if v is not None:
+            out[field] = int(v) if isinstance(v, float) and v.is_integer() else v
+    if out.get("current_system") == NO_IRRIGATION:
+        out.pop("system_age", None)          # greyed out / not applicable in v6.1.2
+    return out
 
 
 @app.route("/")
@@ -559,6 +614,23 @@ def calculate():
     if not result["ready"]:
         return jsonify(result), 400
     return jsonify(result)
+
+
+@app.route("/export", methods=["POST"])
+def export():
+    """Download as Excel: the farmer's inputs in the workbook of record (.xlsx, no macros) plus a
+    'Web results' sheet with this tool's results. Nothing is stored on the server."""
+    inputs = request.get_json(silent=True) or {}
+    result = calculate_wise(inputs, DATA)
+    if not result["ready"]:
+        return jsonify(result), 400
+    cells = excel_inputs(inputs)
+    xlsx = fill_workbook(TEMPLATE, cells, CELLS_V6_1_2, macro_free=True, result=result,
+                         stamp=dict(workbook=DATA["source"]["workbook"], sha256=DATA["source"]["sha256"],
+                                    saved=datetime.date.today().isoformat()))
+    slug = re.sub(r"[^A-Za-z0-9]+", "_", f"{cells.get('county', '')}_{cells.get('state', '')}_{cells.get('crop', '')}").strip("_")
+    return send_file(io.BytesIO(xlsx), as_attachment=True, download_name=f"WISE_{slug or 'analysis'}.xlsx",
+                     mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 
 if __name__ == "__main__":

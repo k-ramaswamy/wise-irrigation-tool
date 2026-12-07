@@ -6,12 +6,16 @@ from `main`. Working branch: `excel-v6-sync`. Live demo: **Dec 11, 2026** (parit
 early December).
 
 ## Source of truth
-- `reference/System_upgrade_v6.xlsm` is the **model of record**. If the app and the workbook
-  disagree, the workbook wins. Cite cells in comments, e.g. `# Results_calc!M3`.
+- `reference/System_upgrade_v6_1_2.xlsm` is the **model of record** (since 2026-12-07; the v6
+  workbook is kept for reference). If the app and the workbook disagree, the workbook wins.
+  Cite cells in comments, e.g. `# Results_calc!M3`. v6.1.2 moved INPUTS_UI Section 3 down two
+  rows (crop D25 … custom cost D34) and derives "Irrigated?" (D23) from Current system.
+- The same workbook is the template for `POST /export` (Download as Excel); the app refuses to
+  start if its SHA-256 differs from `data/app_data.json` `source.sha256`.
 - `reference/spec.pdf` (Karthik's P1/P2/P3 fix list + v6 calc spec) is **not in the repo yet**.
   Until it arrives, the calculation is implemented from the workbook formulas directly; every
   judgement call is logged in `NOTES_FOR_KARTHIK.md`. When the PDF lands, re-audit against it.
-- `tests/golden_cases.json`: 5 Excel reference cases. **Never edit expected values to make a
+- `tests/golden_cases.json`: 30 Excel reference cases (v6.1.2). **Never edit expected values to make a
   test pass — fix the code.**
 
 ## Definition of done
