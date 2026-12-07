@@ -21,15 +21,15 @@ options — **Center Pivot, Improved Sprinkler, and Drip** — and returns:
 ## Model of Record
 
 The calculation is a line-for-line port of Karthik's workbook,
-[`reference/System_upgrade_v6.xlsm`](reference/System_upgrade_v6.xlsm). **The workbook and
-Karthik's v6 calculation spec (`reference/spec.pdf`) are the authoritative formula
+[`reference/System_upgrade_v6_1_2.xlsm`](reference/System_upgrade_v6_1_2.xlsm). **The workbook and
+Karthik's calculation spec (`reference/spec.pdf`) are the authoritative formula
 reference** — this README intentionally does not restate the formulas, so it can't drift.
 In code, every step in `calculate_wise()` (`app.py`) cites the workbook cell it mirrors
 (e.g. `Results_calc!M3`), and `CLAUDE.md` has a step → cell map.
 
-Parity is enforced by `tests/test_golden.py`: five Excel reference cases must match within
+Parity is enforced by `tests/test_golden.py`: 30 Excel reference cases must match within
 $1 on NPV, annual net savings, and investment, with decision, rank, and recommended system
-matching exactly.
+matching exactly; priority, rationale and data messages also match word for word.
 
 ---
 
@@ -46,7 +46,7 @@ that is shown in the site footer, so you can always tell which workbook the site
 | Dropdown lists, water scenarios | `Lists` (named ranges) |
 | Electricity prices (EIA) | `ElecPrice` |
 | Natural gas prices (EIA, latest year) | `NGP` |
-| County / state yields (USDA NASS) | `Yield_county`, `Yield_state` |
+| County / state yields (USDA NASS) | `Yield_county`, `Yield_state`, `Yield_state_all` (all-practice fallback) |
 | State / national prices (USDA NASS) | `Price_state`, `Price_national` |
 | Production cost (display only) | `CropCost` |
 | Climate, slope, counties | `Climate_data`, `Slope_data`, `FIPS` |
@@ -65,7 +65,7 @@ python3 -m venv .venv
 ## Regenerating Data From Excel
 
 When Karthik updates the workbook, save it in Excel (so cached values are current), replace
-`reference/System_upgrade_v6.xlsm`, then:
+`reference/` (and point `DEFAULT_XLSM` in `scripts/generate_data.py` at it), then:
 
 ```bash
 .venv/bin/python scripts/generate_data.py
@@ -81,7 +81,8 @@ Commit the workbook and `data/app_data.json` together.
 ```
 ├── app.py                    # Flask routes + pure calculation engine
 ├── data/app_data.json        # Exported model parameters (generated — don't hand-edit)
-├── reference/                # System_upgrade_v6.xlsm (model of record), spec
+├── reference/                # System_upgrade_v6_1_2.xlsm (model of record; also the Excel download template)
+├── wise_excel_export.py      # fills the workbook's 26 input cells for "Download as Excel"
 ├── scripts/generate_data.py  # Workbook → app_data.json exporter
 ├── templates/index.html      # Form, results dashboard, JS
 ├── static/style.css
@@ -89,7 +90,8 @@ Commit the workbook and `data/app_data.json` together.
 ```
 
 Routes: `GET /get_counties?state=…`, `POST /resolve` (auto-fill, messages, required-field
-check), `POST /calculate` (full analysis).
+check), `POST /calculate` (full analysis), `POST /export` (Download as Excel: the farmer's inputs in the
+workbook of record as .xlsx, plus a "Web results" sheet; nothing is stored on the server).
 
 ---
 

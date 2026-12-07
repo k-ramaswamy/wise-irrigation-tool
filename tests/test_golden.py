@@ -1,6 +1,6 @@
 """
 Excel-parity test: every golden case in tests/golden_cases.json must reproduce
-reference/System_upgrade_v6.xlsm.
+reference/System_upgrade_v6_1_2.xlsm (30 cases, regenerated from Excel by run_golden_cases.py).
 
 Tolerances (definition of done):
   * NPV, annual net savings, investment: within $1
@@ -40,15 +40,18 @@ GOLDEN_TO_FORM = {
     "operating_pressure_psi": "operating_pressure_psi", # INPUTS_UI!I12
     "pump_efficiency": "pump_efficiency",               # INPUTS_UI!I13
     "energy_source": "energy_source",                   # INPUTS_UI!I15
-    "crop": "crop",                                     # INPUTS_UI!D23
-    "rainfed_yield": "rainfed_yield",                   # INPUTS_UI!D24
-    "custom_price": "custom_price",                     # INPUTS_UI!D29
-    "irrigated": "irrigated",                           # INPUTS_UI!D34
+    "crop": "crop",                                     # INPUTS_UI!D25 (v6.1.2; D23 in v6)
+    "rainfed_yield": "rainfed_yield",                   # INPUTS_UI!D26
+    "custom_yield": "custom_yield",                     # INPUTS_UI!D28
+    "custom_price": "custom_price",                     # INPUTS_UI!D31
+    "irrigated": "irrigated",                           # INPUTS_UI!D23 — a formula in v6.1.2; the engine ignores it
     "gross_irrigation_in": "gross_irrigation_in",       # INPUTS_UI!D36
     "net_crop_water_in": "net_crop_water_in",           # INPUTS_UI!D39
     "water_scenario": "water_scenario",                 # INPUTS_UI!I23
+    "custom_reduction": "custom_reduction",             # INPUTS_UI!I24
     "upgrade_scenario": "upgrade_scenario",             # INPUTS_UI!I28
     "incentive": "incentive",                           # INPUTS_UI!I30
+    "custom_upgrade_cost": "custom_upgrade_cost",       # INPUTS_UI!I31
     "horizon_yr": "horizon_yr",                         # INPUTS_UI!I32
     "discount_rate": "discount_rate",                   # INPUTS_UI!I33
     "energy_escalation": "energy_escalation",           # INPUTS_UI!I34
@@ -120,6 +123,18 @@ def test_auto_values(case):
     assert math.isclose(res["auto"]["price"], exp["price"], rel_tol=1e-9)
     assert res["status"] == exp["status"]
     assert (res["messages"]["gross_net_warning"] or "") == exp["gross_net_warning"]
+
+
+@pytest.mark.parametrize("case", CASES, ids=ids)
+def test_words_shown_to_the_farmer(case):
+    """v6.1 cases also record the text Excel shows: priority, rationale, data sources and messages."""
+    exp, res = case["excel_auto"], run(case)
+    assert res["priority"] == exp["priority"]
+    assert res["rationale"] == exp["rationale"]
+    assert res["auto"]["yield_source"] == exp["yield_source"]
+    assert res["auto"]["price_source"] == exp["price_source"]
+    assert res["messages"]["yield"] == exp["yield_message"]
+    assert res["messages"]["price"] == exp["price_message"]
 
 
 @pytest.mark.parametrize("case", CASES, ids=ids)

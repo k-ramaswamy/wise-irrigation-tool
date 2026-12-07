@@ -20,7 +20,7 @@ import sys
 import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_XLSM = os.path.join(ROOT, "reference", "System_upgrade_v6.xlsm")
+DEFAULT_XLSM = os.path.join(ROOT, "reference", "System_upgrade_v6_1_2.xlsm")
 DEFAULT_OUT = os.path.join(ROOT, "data", "app_data.json")
 
 
@@ -35,6 +35,16 @@ def sha256(path):
 def rows(ws, min_row=2):
     for r in ws.iter_rows(min_row=min_row, values_only=True):
         if r and any(v is not None for v in r):
+            yield r
+
+
+def table_rows(ws, value_col):
+    """Rows of a NASS lookup table (Yield_*, Price_*), read from row 1. Excel's XLOOKUPs search whole
+    columns, so a data row may sit in row 1 and the header row may sit anywhere (v6.1 re-sorted
+    Price_state / Price_national with the header inside the data). The header is the row whose value
+    column holds text."""
+    for r in rows(ws, min_row=1):
+        if not isinstance(r[value_col], str):
             yield r
 
 
@@ -185,25 +195,33 @@ def export(xlsm_path):
 
     # ── Yield, price, production cost ──────────────────────────────────────
     yield_county = {}
-    for _fips, st, county, crop, y, unit, yrs, latest, _lvl, status, *_ in rows(wb["Yield_county"]):
+    for _fips, st, county, crop, y, unit, yrs, latest, _lvl, status, *_ in table_rows(wb["Yield_county"], 4):
         if st and county and crop:
             put_first(yield_county, f"{st}|{county}|{crop}", {
                 "yield": y, "unit": clean(unit), "years": clean(yrs),
                 "latest_year": clean(latest), "status": clean(status)})
     yield_state = {}
-    for st, crop, y, unit, yrs, latest, _lvl, status, *_ in rows(wb["Yield_state"]):
+    for st, crop, y, unit, yrs, latest, _lvl, status, *_ in table_rows(wb["Yield_state"], 2):
         if st and crop:
             put_first(yield_state, f"{st}|{crop}", {
                 "yield": y, "unit": clean(unit), "years": clean(yrs),
                 "latest_year": clean(latest), "status": clean(status)})
+    # v6.1: NASS all-practice state yield, the last automatic fallback (INPUTS!AE90:AE93)
+    yield_state_all = {}
+    if "Yield_state_all" in wb.sheetnames:
+        for st, crop, y, unit, yrs, latest, _lvl, status, *_ in table_rows(wb["Yield_state_all"], 2):
+            if st and crop:
+                put_first(yield_state_all, f"{st}|{crop}", {
+                    "yield": y, "unit": clean(unit), "years": clean(yrs),
+                    "latest_year": clean(latest), "status": clean(status)})
     price_state = {}
-    for st, crop, p, unit, yrs, latest, _lvl, status, *_ in rows(wb["Price_state"]):
+    for st, crop, p, unit, yrs, latest, _lvl, status, *_ in table_rows(wb["Price_state"], 2):
         if st and crop:
             put_first(price_state, f"{st}|{crop}", {
                 "price": p, "unit": clean(unit), "years": clean(yrs),
                 "latest_year": clean(latest), "status": clean(status)})
     price_national = {}
-    for crop, p, unit, yrs, latest, _lvl, status, *_ in rows(wb["Price_national"]):
+    for crop, p, unit, yrs, latest, _lvl, status, *_ in table_rows(wb["Price_national"], 1):
         if crop:
             put_first(price_national, clean(crop), {
                 "price": p, "unit": clean(unit), "years": clean(yrs),
@@ -235,6 +253,7 @@ def export(xlsm_path):
         "ng_prices": ng_prices,
         "yield_county": yield_county,
         "yield_state": yield_state,
+        "yield_state_all": yield_state_all,
         "price_state": price_state,
         "price_national": price_national,
         "crop_cost": crop_cost,
@@ -248,13 +267,13 @@ def main():
     args = ap.parse_args()
 
     data = export(args.xlsm)
-    with open(args.out, "w") as f:
+    with open(args.out, "w", encoding="utf-8") as f:   # county names such as "Doña Ana"
         json.dump(data, f, indent=1, sort_keys=False, ensure_ascii=False)
         f.write("\n")
     print(f"Wrote {args.out}")
     print(f"  source   {data['source']['workbook']}  sha256 {data['source']['sha256'][:12]}…")
     for k in ("system_tech", "state_counties", "climate", "slope", "elec_prices_cents",
-              "ng_prices", "yield_county", "yield_state", "price_state", "price_national",
+              "ng_prices", "yield_county", "yield_state", "yield_state_all", "price_state", "price_national",
               "crop_cost"):
         print(f"  {k:<18} {len(data[k]):>6}")
 

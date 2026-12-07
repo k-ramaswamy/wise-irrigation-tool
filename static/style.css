@@ -628,6 +628,8 @@ button{cursor:pointer}
 .footer-source{color:#9fbaa9}
 .footer-source code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8px;color:var(--primary-soft)}
 .method-source{font-size:10px;color:var(--muted);margin:4px 0 0}
+.export-note{font-size:11px;line-height:1.55;color:var(--muted);text-align:right;margin:8px 0 0}
+@media(max-width:780px){.export-note{text-align:left}}
 
 @media(max-width:1050px){.metric-grid-4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:780px){

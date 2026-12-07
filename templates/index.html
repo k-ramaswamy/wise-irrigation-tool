@@ -148,13 +148,13 @@
               </select>
               <div class="hint" id="current-eff-hint">Options come from SystemTech (Role = Current).</div>
             </div>
-            <div class="field">
+            <div class="field" id="system-age-field">
               <label for="system_age">System age (years)</label>
               <select id="system_age" data-input>
                 <option value="">Optional</option>
                 {% for a in lists.system_age %}<option value="{{ a }}">{{ a }}{% if loop.last %}+{% endif %}</option>{% endfor %}
               </select>
-              <div class="hint">If older than 30 years, enter 30. Not used in calculations.</div>
+              <div class="hint" id="system-age-hint">If older than 30 years, enter 30. Not used in calculations.</div>
             </div>
           </div>
           <div class="frow">
@@ -179,7 +179,7 @@
             <div class="field">
               <label for="surface_water_distance">Distance from surface water (ft)</label>
               <input type="number" id="surface_water_distance" data-input placeholder="Optional" min="0"/>
-              <div class="hint">For your records. Not used in the v6 calculations.</div>
+              <div class="hint">For your records. Not used in the calculations.</div>
             </div>
           </div>
           <div class="frow">
@@ -281,13 +281,10 @@
           <div class="data-msg" id="prod-msg"><span class="material-symbols-outlined">info</span><span></span></div>
 
           <div class="frow">
-            <div class="field">
-              <label for="irrigated">Irrigated? <span class="req">*</span></label>
-              <select id="irrigated" data-input>
-                <option value="">Select...</option>
-                {% for b in lists.binary %}<option value="{{ b }}">{{ b }}</option>{% endfor %}
-              </select>
-              <div class="hint" id="irrigated-hint">Select Yes or No to indicate whether this field is currently irrigated.</div>
+            <div class="field auto-field">
+              <label for="irrigated">Irrigated today? <span class="atag">AUTO</span></label>
+              <input type="text" id="irrigated" readonly placeholder="Set by current system"/>
+              <div class="hint" id="irrigated-hint">Follows the current system in Section 2.</div>
             </div>
             <div class="field">
               <label for="gross_irrigation_in"><span id="gross-label">Gross irrigation applied</span> (in/ac/yr) <span class="req">*</span></label>
@@ -295,7 +292,7 @@
                 <option value="">Select...</option>
                 {% for g in lists.gross_irrigation_in %}<option value="{{ g }}">{{ g }} in</option>{% endfor %}
               </select>
-              <div class="hint" id="gross-hint">Requires Irrigated? = Yes.</div>
+              <div class="hint" id="gross-hint">Select the current system first.</div>
             </div>
           </div>
           <div class="frow">
@@ -410,7 +407,7 @@
           <ul class="missing-list" id="missing-list"></ul>
           <div class="mini-divider"></div>
           <h3>What WISE evaluates</h3>
-          <p>Every option is measured against your current system using the v6 workbook model.</p>
+          <p>Every option is measured against your current system using the {{ source.workbook | replace('.xlsm', '') | replace('System_upgrade_', '') | replace('_', '.') }} workbook model.</p>
           <div class="check-list">
             {% for s in evaluated_systems %}<div><span class="material-symbols-outlined">check_circle</span>{{ s }} · {{ pct(system_tech[s].efficiency) }} efficient</div>{% endfor %}
           </div>
@@ -466,7 +463,7 @@
 
       <div class="metric-grid metric-grid-4">
         <div class="metric-card"><span class="metric-icon material-symbols-outlined">savings</span><div><small>Annual net savings</small><strong id="m-savings"></strong><span>$/year, total field</span></div></div>
-        <div class="metric-card"><span class="metric-icon blue material-symbols-outlined">opacity</span><div><small>Water savings</small><strong id="m-water"></strong><span id="m-water-sub">vs current system</span></div></div>
+        <div class="metric-card"><span class="metric-icon blue material-symbols-outlined">opacity</span><div><small id="m-water-label">Water savings</small><strong id="m-water"></strong><span id="m-water-sub">vs current system</span></div></div>
         <div class="metric-card"><span class="metric-icon material-symbols-outlined">payments</span><div><small>User-paid investment</small><strong id="m-invest"></strong><span id="m-invest-sub">after cost share</span></div></div>
         <div class="metric-card"><span class="metric-icon gold material-symbols-outlined">schedule</span><div><small>Payback period</small><strong id="m-payback"></strong><span>years to break even</span></div></div>
       </div>
@@ -506,8 +503,10 @@
 
       <div class="results-actions">
         <button class="secondary-btn" type="button" onclick="showScreen('evaluation')"><span class="material-symbols-outlined">edit</span>Adjust Assumptions</button>
+        <button class="secondary-btn" id="xlsbtn" type="button" onclick="downloadExcel()" title="Your inputs in the WISE Excel model, with these results"><span class="material-symbols-outlined">download</span>Download as Excel</button>
         <button class="primary-btn" type="button" onclick="startNewEvaluation()"><span class="material-symbols-outlined">restart_alt</span>Start New Evaluation</button>
       </div>
+      <p class="export-note">The Excel file is the same model this tool runs, with your inputs filled in. It opens on a summary of these results; click <b>Enable Editing</b> and Excel recalculates everything itself. Nothing is stored on our server.</p>
     </div>
   </main>
 </section>
@@ -523,7 +522,9 @@
       <section><h3>1. Head &amp; energy price</h3><p>Total dynamic head is well depth (zero for surface water) plus operating pressure × 2.31 ft/psi. The state electricity or natural-gas price is converted to a cost per brake-kWh using the motor (90%) or gas-engine (27% × 302 kWh/Mcf) efficiency.</p></section>
       <section><h3>2. Baseline &amp; upgrades</h3><p>Applied water is the net crop water requirement divided by each system's application efficiency. Pumping energy = applied water × acres × head × 0.0853 kWh per ac-in-ft ÷ pump efficiency × cost per brake-kWh. Annual net savings = energy savings − the change in O&amp;M versus the current system (+ crop revenue gain when irrigating a rainfed field).</p></section>
       <section><h3>3. NPV, replacement &amp; salvage</h3><p>Energy savings are discounted as a growing annuity at the energy escalation rate; O&amp;M and revenue changes as level annuities. Investment is cost × acres × (1 − cost share). Systems that wear out before the horizon are replaced, and remaining life at the end is credited as salvage.</p></section>
-      <section><h3>4. Screens &amp; ranking</h3><p>An upgrade must be more efficient than the current system, use no more water than the scenario allows, and have positive NPV. Remaining candidates are ranked by NPV. Priority is High when payback is within half the horizon.</p></section>
+      <section><h3>4. Screens &amp; ranking</h3><p>An upgrade must be more efficient than the current system, use no more water than the scenario allows (current applied water, or planned water for a rainfed field, reduced by the supply cut), and have positive NPV. Remaining candidates are ranked by NPV. Priority is High when payback is within half the horizon, Medium otherwise, and Low when no upgrade pays.</p></section>
+      <section><h3>5. Data fallbacks</h3><p>Yield: county irrigated yield, then state irrigated yield (recent before older), then the NASS all-practice state yield. Price: state 5-year average, then national. Each result says which source it used; a custom value always overrides.</p></section>
+      <section><h3>6. Download as Excel</h3><p>The download is a copy of the model-of-record workbook with your inputs in its input cells. Excel recalculates every result from the same formulas this website mirrors.</p></section>
       <p class="method-source">Model of record: {{ source.workbook }} (SHA-256 {{ source.sha256[:12] }}…).</p>
     </div>
     <div class="modal-foot"><button class="primary-btn" type="button" onclick="closeMethodology()">Understood</button></div>
@@ -628,8 +629,18 @@ async function resolve() {
 
 function applyVisibility() {
   const current = val('current_system'), src = $('irrigation_source').value;
-  const irrigated = $('irrigated').value, scenario = $('water_scenario').value;
+  const scenario = $('water_scenario').value;
   const noIrr = current === NO_IRR;
+  // v6.1.2: "Irrigated?" follows Current system (INPUTS_UI!D23)
+  const irrigated = !current ? '' : (noIrr ? 'No' : 'Yes');
+  $('irrigated').value = irrigated;
+
+  // System age is not applicable without a current system (v6.1.2 greys it out)
+  $('system_age').disabled = noIrr;
+  if (noIrr) $('system_age').value = '';
+  $('system-age-field').classList.toggle('muted-field', noIrr);
+  $('system-age-hint').textContent = noIrr ? 'Not applicable - no current irrigation system.'
+    : 'If older than 30 years, enter 30. Not used in calculations.';
 
   // Surface water: no well (INPUTS!H24 "Leave blank for surface water")
   const surface = src === 'Surface Water';
@@ -646,12 +657,12 @@ function applyVisibility() {
   $('gross_irrigation_in').disabled = !grossOn;
   if (!grossOn) $('gross_irrigation_in').value = '';
   $('gross-hint').textContent = grossOn
-    ? (noIrr ? 'Water you plan to apply once irrigated.' : 'Gross water pumped and applied per year.')
-    : 'Requires Irrigated? = Yes.';
+    ? (noIrr ? 'Water you plan to apply once irrigated; the water supply scenario reduces it.' : 'Gross water pumped and applied per year.')
+    : 'Select the current system first.';
   $('irrigated-hint').textContent = !irrigated
-    ? 'Select Yes or No to indicate whether this field is currently irrigated.'
-    : irrigated === 'Yes' ? 'Irrigated field - enter gross irrigation applied.'
-    : 'Rainfed field - irrigation entries are ignored.';
+    ? 'Follows the current system in Section 2.'
+    : irrigated === 'Yes' ? `Irrigated today with ${current} - enter gross irrigation applied.`
+    : 'Rainfed today - WISE evaluates adding irrigation.';
 
   // Pumping fields become optional only for No Irrigation with no upgrade picked (INPUTS_UI!G18)
   const pumpExempt = noIrr && !val('upgrade_scenario');
@@ -841,8 +852,11 @@ function displayResults(d) {
   $('m-npv').textContent = hasRec ? signedMoney(km.npv) : '—';
   $('m-npv-sub').textContent = hasRec ? `${d.recommended_system} · ${(inp.discount_rate * 100).toFixed(1)}% discount` : 'No upgrade has a positive NPV';
   $('m-savings').textContent = hasRec ? signedMoney(km.annual_net_savings) : '—';
-  $('m-water').textContent = hasRec ? pct1(km.water_saved_pct) : '—';
-  $('m-water-sub').textContent = hasRec ? `${fixed(km.current_water)} → ${fixed(km.upgraded_water)} in/ac/yr` : 'vs current system';
+  const rainfed = b.system === NO_IRR;   // a new system adds water rather than saving it
+  $('m-water-label').textContent = rainfed ? 'Irrigation water applied' : 'Water savings';
+  $('m-water').textContent = !hasRec ? '—' : rainfed ? `${fixed(km.upgraded_water)} in` : pct1(km.water_saved_pct);
+  $('m-water-sub').textContent = !hasRec ? 'vs current system'
+    : rainfed ? 'per acre per year, new irrigation' : `${fixed(km.current_water)} → ${fixed(km.upgraded_water)} in/ac/yr`;
   $('m-invest').textContent = hasRec ? money(km.investment) : '—';
   $('m-invest-sub').textContent = `after ${pct0(parseFloat(inp.incentive))} cost share`;
   $('m-payback').textContent = hasRec ? (isNum(d.payback) ? d.payback.toFixed(1) : d.payback) : 'Not recovered';
@@ -962,6 +976,29 @@ function renderHorizontalBarChart(containerId, rows, kind, formatValue, formatTi
       </div>
     </div>`;
   requestAnimationFrame(() => container.querySelectorAll('.hbar').forEach(bar => { bar.style.width = bar.dataset.width + '%'; }));
+}
+
+// ── Download as Excel (the model-of-record workbook with these inputs) ──
+async function downloadExcel() {
+  const btn = $('xlsbtn');
+  const label = btn.innerHTML;
+  btn.innerHTML = '<span class="material-symbols-outlined spin">progress_activity</span> Preparing Excel...';
+  btn.disabled = true;
+  try {
+    const r = await fetch('/export', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(collect())});
+    if (!r.ok) throw new Error('export failed');
+    const blob = await r.blob();
+    const name = (r.headers.get('Content-Disposition') || '').match(/filename="?([^";]+)"?/)?.[1] || 'WISE_analysis.xlsx';
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), {href: url, download: name});
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (e) {
+    alert('Could not create the Excel file. Please try again.');
+  } finally {
+    btn.innerHTML = label;
+    btn.disabled = false;
+  }
 }
 
 function showErr(msg) {
