@@ -21,11 +21,11 @@ options — **Center Pivot, Improved Sprinkler, and Drip** — and returns:
 ## Model of Record
 
 The calculation is a line-for-line port of Karthik's workbook,
-[`reference/System_upgrade_v6_1_2.xlsm`](reference/System_upgrade_v6_1_2.xlsm). **The workbook and
-Karthik's calculation spec (`reference/spec.pdf`) are the authoritative formula
-reference** — this README intentionally does not restate the formulas, so it can't drift.
+[`reference/System_upgrade_v6_1_2.xlsm`](reference/System_upgrade_v6_1_2.xlsm). **The workbook is
+the authoritative formula reference**, so this README does not restate the formulas.
 In code, every step in `calculate_wise()` (`app.py`) cites the workbook cell it mirrors
-(e.g. `Results_calc!M3`), and `CLAUDE.md` has a step → cell map.
+(e.g. `Results_calc!M3`). `DEVELOPMENT.md` has a step → cell map, and `DESIGN_NOTES.md`
+explains how the app follows the workbook.
 
 Parity is enforced by `tests/test_golden.py`: 30 Excel reference cases must match within
 $1 on NPV, annual net savings, and investment, with decision, rank, and recommended system
@@ -80,6 +80,8 @@ Commit the workbook and `data/app_data.json` together.
 
 ```
 ├── app.py                    # Flask routes + pure calculation engine
+├── DEVELOPMENT.md            # developer guide: workbook → engine map, commands
+├── DESIGN_NOTES.md           # how the app follows the workbook; web form rules
 ├── data/app_data.json        # Exported model parameters (generated — don't hand-edit)
 ├── reference/                # System_upgrade_v6_1_2.xlsm (model of record; also the Excel download template)
 ├── wise_excel_export.py      # fills the workbook's 26 input cells for "Download as Excel"

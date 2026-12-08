@@ -1,34 +1,32 @@
-# WISE — Water & Irrigation Systems Evaluation
+# WISE — developer guide
 
 Flask irrigation-economics app: `app.py` (engine + routes), `data/app_data.json` (all model
-parameters), `templates/index.html` (form + JS), `static/style.css`. Deployed on Render
-from `main`. Working branch: `excel-v6-sync`. Live demo: **Dec 11, 2026** (parity needed by
-early December).
+parameters), `templates/index.html` (form + JS), `static/style.css`,
+`wise_excel_export.py` (Download as Excel). Deployed on Render from `main`.
 
 ## Source of truth
 - `reference/System_upgrade_v6_1_2.xlsm` is the **model of record** (since 2026-12-07; the v6
   workbook is kept for reference). If the app and the workbook disagree, the workbook wins.
-  Cite cells in comments, e.g. `# Results_calc!M3`. v6.1.2 moved INPUTS_UI Section 3 down two
-  rows (crop D25 … custom cost D34) and derives "Irrigated?" (D23) from Current system.
-- The same workbook is the template for `POST /export` (Download as Excel); the app refuses to
-  start if its SHA-256 differs from `data/app_data.json` `source.sha256`.
-- `reference/spec.pdf` (Karthik's P1/P2/P3 fix list + v6 calc spec) is **not in the repo yet**.
-  Until it arrives, the calculation is implemented from the workbook formulas directly; every
-  judgement call is logged in `NOTES_FOR_KARTHIK.md`. When the PDF lands, re-audit against it.
-- `tests/golden_cases.json`: 30 Excel reference cases (v6.1.2). **Never edit expected values to make a
-  test pass — fix the code.**
+  Code comments cite the cell each step mirrors, e.g. `# Results_calc!M3`.
+- v6.1.2 moved INPUTS_UI Section 3 down two rows (crop D25 … custom cost D34) and derives
+  "Irrigated?" (D23) from Current system.
+- The same workbook is the template for `POST /export`. The app refuses to start if its SHA-256
+  differs from `data/app_data.json` `source.sha256`.
+- `tests/golden_cases.json` holds 30 Excel reference cases (v6.1.2). Expected values come from
+  Excel; if a test fails, fix the code, not the expected value.
+- Design decisions and workbook behaviour are documented in `DESIGN_NOTES.md`.
 
-## Definition of done
+## Rules the code follows
 1. `scripts/generate_data.py` (openpyxl, `data_only=True`) exports everything model-related
    into `data/app_data.json`, including `source` = workbook filename + SHA-256 (shown in the
-   site footer). Nothing model-related hard-coded in `app.py`.
+   site footer). Nothing model-related is hard-coded in `app.py`.
 2. `calculate_wise(inputs, data)` is a pure function (no globals, no I/O, no mutation).
-3. `tests/test_golden.py`: all 5 cases within $1 on NPV, annual net savings, investment;
-   decision, rank and recommended system exact.
-4. UI uses Excel's dropdowns/labels, supports the No Irrigation System path, custom upgrade
-   cost, required-field gate, yield/price data-level messages, gross-vs-net 20% warning.
-5. README formula section points at the spec/workbook; export script committed; `wise_v4.zip`
-   deleted. Landing copy per Dr. Lark (headline / subheading / "Use the Free Tool").
+3. `tests/test_golden.py`: every reference case within $1 on NPV, annual net savings and
+   investment; decision, rank and recommended system exact; priority, rationale and data
+   messages word for word.
+4. The form uses the workbook's dropdowns and labels, supports the No Irrigation System path,
+   custom upgrade cost, the required-field check, yield/price data-level messages and the
+   gross-vs-net 20% warning.
 
 ## Calculation map (workbook → engine)
 | Step | Workbook | Notes |
@@ -49,9 +47,9 @@ early December).
 ## Commands
 - Setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`
 - Regenerate data: `.venv/bin/python scripts/generate_data.py`
-- Parity test: `.venv/bin/python -m pytest tests -v`
+- Tests: `.venv/bin/python -m pytest tests -v`
 - Run app: `.venv/bin/python app.py` → http://localhost:5000
 
 ## Conventions
-- Small, logical commits. Never push to `main` (auto-deploys to Render).
-- Re-run the parity test after every engine change.
+- Small, logical commits. Changes go to `main` through a pull request; `main` deploys to Render.
+- Re-run the tests after every engine change.
