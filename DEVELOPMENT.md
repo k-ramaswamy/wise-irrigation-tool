@@ -2,7 +2,8 @@
 
 Flask irrigation-economics app: `app.py` (engine + routes), `data/app_data.json` (all model
 parameters), `templates/index.html` (form + JS), `static/style.css`,
-`wise_excel_export.py` (Download as Excel). Deployed on Render from `main`.
+`wise_excel_export.py` (Download as Excel). Deployed on Render from `main`; `DEPLOY_CLOUD_RUN.md`
+covers running it on Google Cloud Run (`Procfile`, `.python-version`).
 
 ## Source of truth
 - `reference/System_upgrade_v6_1_2.xlsm` is the **model of record** (since 2026-12-07). If the
@@ -51,5 +52,5 @@ parameters), `templates/index.html` (form + JS), `static/style.css`,
 - Run app: `.venv/bin/python app.py` → http://localhost:5000
 
 ## Conventions
-- Small, logical commits. Changes go to `main` through a pull request; `main` deploys to Render.
+- Small, logical commits. Changes go to `main` through a pull request; `main` deploys to Render (and to Cloud Run once connected).
 - Re-run the tests after every engine change.
