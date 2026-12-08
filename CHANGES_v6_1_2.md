@@ -6,6 +6,10 @@ The web app moves from the v6 workbook (`008eb0e5…`) to **v6.1.2**, the curren
 `f6f67fe1…` → `bd5f7d62…`). Every sheet, formula, value and macro is unchanged. The superseded v6
 workbook was removed from `reference/`.
 
+2026-12-08: only INPUTS_UI and RESULTS are visible, and the workbook opens on INPUTS_UI. The 20 data
+and calculation sheets are hidden; right-click a tab → Unhide to see them. Nothing else changed
+(SHA `bd5f7d62…` → `e142ef73…`). Web downloads show INPUTS_UI, RESULTS and "Web results".
+
 ## Model (app.py), from the v6.1 workbook
 1. **Rainfed water cap applies the supply cut.** `Results_calc!W`: planned water × (1 − reduction). Rainfed results now change with the scenario.
 2. **Status when nothing is more efficient** than the current system. `Results_calc!V3`: "No eligible upgrade - the current system is already at least as efficient as every option".
