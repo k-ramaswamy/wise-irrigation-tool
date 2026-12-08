@@ -1,6 +1,10 @@
 # Web port of System_upgrade_v6_1_2.xlsm (2026-12-07)
 
-The web app moves from the v6 workbook (`008eb0e5…`) to **v6.1.2** (`f6f67fe1…`), the current model of record.
+The web app moves from the v6 workbook (`008eb0e5…`) to **v6.1.2**, the current model of record.
+
+2026-12-08: the v6.1.2 file was re-saved without the saved Office add-in task panes (SHA
+`f6f67fe1…` → `bd5f7d62…`). Every sheet, formula, value and macro is unchanged. The superseded v6
+workbook was removed from `reference/`.
 
 ## Model (app.py), from the v6.1 workbook
 1. **Rainfed water cap applies the supply cut.** `Results_calc!W`: planned water × (1 − reduction). Rainfed results now change with the scenario.

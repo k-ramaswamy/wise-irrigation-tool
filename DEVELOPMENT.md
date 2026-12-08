@@ -5,8 +5,8 @@ parameters), `templates/index.html` (form + JS), `static/style.css`,
 `wise_excel_export.py` (Download as Excel). Deployed on Render from `main`.
 
 ## Source of truth
-- `reference/System_upgrade_v6_1_2.xlsm` is the **model of record** (since 2026-12-07; the v6
-  workbook is kept for reference). If the app and the workbook disagree, the workbook wins.
+- `reference/System_upgrade_v6_1_2.xlsm` is the **model of record** (since 2026-12-07). If the
+  app and the workbook disagree, the workbook wins.
   Code comments cite the cell each step mirrors, e.g. `# Results_calc!M3`.
 - v6.1.2 moved INPUTS_UI Section 3 down two rows (crop D25 … custom cost D34) and derives
   "Irrigated?" (D23) from Current system.

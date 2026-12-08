@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Export every model parameter WISE needs from the v6 workbook into data/app_data.json.
+Export every model parameter WISE needs from the workbook of record into data/app_data.json.
 
-    python3 scripts/generate_data.py [path/to/System_upgrade_v6.xlsm] [-o data/app_data.json]
+    python3 scripts/generate_data.py [path/to/System_upgrade_v6_1_2.xlsm] [-o data/app_data.json]
 
 The workbook is the model of record. Values are read with openpyxl data_only=True (Excel's
 cached results), so the workbook must have been saved by Excel after its last recalculation.
