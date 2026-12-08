@@ -1,8 +1,8 @@
 {
  "source": {
   "workbook": "System_upgrade_v6_1_2.xlsm",
-  "sha256": "bd5f7d62cc0859735e483bc145586f2e66cfa96a85f2114c2545a2ddf505a1dc",
-  "generated_at": "2026-12-08T20:15:12Z",
+  "sha256": "e142ef73c28286efe8bfb1531e2bdb2a5bb08e77095e9da0f0785c944a8dea08",
+  "generated_at": "2026-12-08T21:08:42Z",
   "generator": "scripts/generate_data.py",
   "elec_price_label": "March 2026 commercial electricity rate (cents/kWh)"
  },
