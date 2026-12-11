@@ -144,6 +144,8 @@ def fill_workbook(template, inputs, cells=CELLS_V6_1_2, macro_free=False, result
             name, data = item.filename, src.read(item.filename)
             if name == sheet:
                 data = xml.encode("utf-8")
+                if extra:   # the input sheet may be the template's selected tab: only the new sheet is selected
+                    data = data.replace(b'tabSelected="1"', b'tabSelected="0"')
             elif name == "xl/workbook.xml":
                 data = wbxml.encode("utf-8")
             elif macro_free and name.startswith("xl/drawings/") and name.endswith(".xml"):
